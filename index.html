@@ -1,117 +1,241 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tg">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123d2b">
-<title>Китобхонаи шайхул ислом Абу Муҳаммад Маданӣ</title>
+<title>Китобхонаи Абу Муҳаммад Маданӣ</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1712;--panel:#17271e;--gold:#d6b45b;--txt:#f5f1e5}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:16px system-ui,sans-serif}
-header{padding:26px 16px;background:linear-gradient(135deg,#123d2b,#091a12);border-bottom:2px solid var(--gold);text-align:center}
-h1{font-size:22px;line-height:1.5;color:var(--gold);margin:0 auto;max-width:850px}
-header p{color:#e5ddc6}
-.wrap{max-width:1000px;margin:auto;padding:18px}
-input,button{font:inherit;border-radius:10px;padding:12px;border:1px solid #45614f;background:var(--panel);color:var(--txt)}
-input{width:100%;margin-bottom:12px}
-button{cursor:pointer}
-.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:16px 0}
-.cat{color:var(--gold);padding:13px}
-.cat.active,.primary{background:#245b3d;border-color:var(--gold)}
-.books{display:grid;gap:10px}
-.book{background:var(--panel);padding:14px;border-radius:12px;border:1px solid #344a3a}
-.book a{color:#e2c66c;margin-right:15px}
-small{color:#c9c0a8}
-.empty{text-align:center;color:#c9c0a8;padding:20px}
-#reader{display:none;margin-top:20px}
-#reader iframe{width:100%;height:75vh;border:1px solid #45614f;border-radius:10px;background:white}
-#reader button{margin:8px 0}
+body{margin:0;background:#041e16;color:#f5dfa8;font-family:Arial,sans-serif}
+.home{position:relative;max-width:1100px;margin:auto}
+.design{width:100%;display:block}
+.folder{position:absolute;width:30%;height:10%;background:transparent;border:0;cursor:pointer}
+.folder:active{background:#ffffff33}
+.c1{left:3%}
+.c2{left:35%}
+.c3{left:67%}
+.r1{top:56%}
+.r2{top:67%}
+.r3{top:78%}
+.search{position:absolute;top:49%;left:25%;width:57%;height:5%;background:transparent;border:0;color:white;font-size:16px}
+.search:focus{background:#073426}
+#catalog{max-width:1000px;margin:auto;padding:16px}
+.book{padding:18px;margin:12px 0;background:#103d2c;border:1px solid #d5b467;border-radius:12px}
+.actions{display:flex;gap:10px}
+.actions a,button.back{flex:1;background:#194b35;color:#f5dfa8;border:1px solid #d5b467;border-radius:8px;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
+#status{text-align:center;padding:15px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>
-<h1>Китобхонаи Шайхул ислом муҷаддид Абу Муҳаммад Маданӣ, алломаи Хуросон</h1>
-<p>Китобхонаи электронии исломӣ</p>
-</header>
 
-<main class="wrap">
-<input id="search" placeholder="Ҷустуҷӯи китоб...">
-<div class="cats" id="cats"></div>
-<h2>Китобҳо</h2>
-<div class="books" id="books">
-<p class="empty">Ҳоло китоб илова нашудааст.</p>
+<div class="home" id="home">
+
+<img class="design"
+src="file_000000000a048246a5a3c182aa9edf16.png"
+alt="Китобхонаи Шайхул ислом муҷаддид Абу Муҳаммад Маданӣ, алломаи Хуросон">
+
+<input class="search" id="search"
+type="search" aria-label="Ҷустуҷӯи китоб">
+
+<button class="folder c1 r1"
+aria-label="Ҳамаи китобҳо"
+onclick="show('all')"></button>
+
+<button class="folder c2 r1"
+aria-label="Тавҳид"
+onclick="show('Тавҳид')"></button>
+
+<button class="folder c3 r1"
+aria-label="Ақида"
+onclick="show('Ақида')"></button>
+
+<button class="folder c1 r2"
+aria-label="Фиқҳ"
+onclick="show('Фиқҳ')"></button>
+
+<button class="folder c2 r2"
+aria-label="Ҳадисҳо"
+onclick="show('Ҳадисҳо')"></button>
+
+<button class="folder c3 r2"
+aria-label="Сира ва таърих"
+onclick="show('Сира ва таърих')"></button>
+
+<button class="folder c1 r3"
+aria-label="Китобҳои русӣ"
+onclick="show('ru')"></button>
+
+<button class="folder c2 r3"
+aria-label="Китобҳои форсӣ"
+onclick="show('fa')"></button>
+
+<button class="folder c3 r3"
+aria-label="Китобҳои ӯзбекӣ"
+onclick="show('uz')"></button>
+
 </div>
 
-<section id="reader">
-<h2 id="readerTitle">Хондани китоб</h2>
-<button class="primary" id="closeReader">Бастан</button>
-<iframe id="pdfFrame" title="Хондани PDF"></iframe>
+<div id="status">Китобҳо бор мешаванд...</div>
+
+<section id="catalog" hidden>
+
+<button class="back" onclick="goHome()">
+⌂ Саҳифаи асосӣ
+</button>
+
+<h2 id="heading"></h2>
+
+<div id="books"></div>
+
 </section>
-</main>
 
 <script>
-const categories=['Ҳама','Тавҳид','Ақида','Фиқҳ','Ҳадисҳо','Сира ва таърих'];
+let books=[];
+let selected="all";
 
-let selected='Ҳама';
-let items=[];
-const cats=document.getElementById('cats');
-const books=document.getElementById('books');
-const search=document.getElementById('search');
+const search=document.getElementById("search");
+const catalog=document.getElementById("catalog");
+const list=document.getElementById("books");
 
-cats.innerHTML=categories.map(c=>
-`<button class="cat ${c==='Ҳама'?'active':''}" data-cat="${c}">${c}</button>`
-).join('');
-
-cats.addEventListener('click',e=>{
-if(!e.target.dataset.cat)return;
-selected=e.target.dataset.cat;
-document.querySelectorAll('.cat').forEach(b=>
-b.classList.toggle('active',b.dataset.cat===selected));
-render();
-});
-
-search.addEventListener('input',render);
-
-function render(){
-const q=search.value.toLowerCase();
-const shown=items.filter(x=>
-(selected==='Ҳама'||x.category===selected)&&
-x.name.toLowerCase().includes(q));
-
-books.innerHTML=shown.length?shown.map((x,i)=>`
-<div class="book">
-<strong>${x.name}</strong><br>
-<small>${x.category}</small><br><br>
-<a href="#" data-read="${i}">Хондан</a>
-<a href="${x.file}" download>Боргирӣ</a>
-</div>`).join(''):
-'<p class="empty">Китоб ёфт нашуд ё ҳоло китоб илова нашудааст.</p>';
-}
-
-books.addEventListener('click',e=>{
-const i=e.target.dataset.read;
-if(i===undefined)return;
-e.preventDefault();
-const book=items.filter(x=>
-(selected==='Ҳама'||x.category===selected)&&
-x.name.toLowerCase().includes(search.value.toLowerCase()))[Number(i)];
-if(!book)return;
-document.getElementById('readerTitle').textContent=book.name;
-document.getElementById('pdfFrame').src=book.file;
-document.getElementById('reader').style.display='block';
-document.getElementById('reader').scrollIntoView({behavior:'smooth'});
-});
-
-document.getElementById('closeReader').onclick=()=>{
-document.getElementById('reader').style.display='none';
-document.getElementById('pdfFrame').src='';
+const names={
+all:"Ҳамаи китобҳо",
+ru:"Китобҳои русӣ",
+fa:"Китобҳои форсӣ",
+uz:"Китобҳои ӯзбекӣ"
 };
 
-fetch('./books.json')
-.then(r=>{if(!r.ok)throw new Error('Файл books.json ёфт нашуд');return r.json()})
-.then(data=>{items=data;render()})
-.catch(()=>{books.innerHTML='<p class="empty">Китобҳо ҳоло илова нашудаанд. Баъд аз бор кардани рӯйхати китобҳо онҳо пайдо мешаванд.</p>'});
+function norm(value){
+return String(value||"").normalize("NFC").toLowerCase().trim();
+}
+
+function language(book){
+const lang=norm(book.language||book.lang||"tg");
+const cat=norm(book.category);
+
+if(["ru","русӣ","русский"].includes(lang)||cat==="китобҳои русӣ")return "ru";
+if(["fa","форсӣ"].includes(lang)||cat==="китобҳои форсӣ")return "fa";
+if(["uz","ӯзбекӣ"].includes(lang)||cat==="китобҳои ӯзбекӣ")return "uz";
+
+return "tg";
+}
+
+function show(category,scroll=true){
+
+selected=category;
+catalog.hidden=false;
+
+document.getElementById("heading").textContent=
+names[category]||category;
+
+list.replaceChildren();
+
+const query=norm(search.value);
+
+const filtered=books.filter(book=>{
+
+const matches=
+category==="all"||
+(["ru","fa","uz"].includes(category)
+?language(book)===category
+:language(book)==="tg"&&norm(book.category)===norm(category));
+
+return matches&&norm(
+(book.id||"")+" "+(book.name||book.title||"")
+).includes(query);
+
+});
+
+if(!filtered.length){
+list.textContent="Дар ин бахш китоб ёфт нашуд.";
+}
+
+filtered.forEach(book=>{
+
+const card=document.createElement("article");
+card.className="book";
+
+const title=document.createElement("h3");
+title.textContent=book.name||book.title||"Китоб";
+
+const url=String(book.file).split("/")
+.map(encodeURIComponent).join("/");
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const read=document.createElement("a");
+read.href=url;
+read.target="_blank";
+read.rel="noopener";
+read.textContent="📖 Хондан";
+
+const download=document.createElement("a");
+download.href=url;
+download.download=book.file.split("/").pop();
+download.textContent="⬇ Боргирӣ";
+
+actions.append(read,download);
+card.append(title,actions);
+list.appendChild(card);
+
+});
+
+if(scroll){
+catalog.scrollIntoView({behavior:"smooth"});
+}
+}
+
+function goHome(){
+catalog.hidden=true;
+search.value="";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+search.addEventListener("input",()=>{
+show("all",false);
+});
+
+search.addEventListener("keydown",event=>{
+if(event.key==="Enter"){
+show("all");
+search.blur();
+}
+});
+
+async function loadBooks(){
+try{
+
+const response=await fetch("books.json",{cache:"no-store"});
+
+if(!response.ok)throw new Error();
+
+const data=await response.json();
+const items=Array.isArray(data)?data:data.books;
+const seen=new Set();
+
+books=items.filter(book=>{
+if(!book||!book.file||seen.has(book.file))return false;
+seen.add(book.file);
+return true;
+});
+
+document.getElementById("status").textContent=
+"Шумораи умумии китобҳо: "+books.length;
+
+if(!catalog.hidden)show(selected,false);
+
+}catch(error){
+
+document.getElementById("status").textContent=
+"Хатогӣ дар боркунии китобҳо.";
+
+}
+}
+
+loadBooks();
 </script>
+
 </body>
 </html>
+
