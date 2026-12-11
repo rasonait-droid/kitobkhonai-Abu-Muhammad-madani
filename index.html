@@ -1,241 +1,163 @@
 <!DOCTYPE html>
 <html lang="tg">
-<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Китобхонаи Абу Муҳаммад Маданӣ</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#041e16;color:#f5dfa8;font-family:Arial,sans-serif}
-.home{position:relative;max-width:1100px;margin:auto}
-.design{width:100%;display:block}
-.folder{position:absolute;width:30%;height:10%;background:transparent;border:0;cursor:pointer}
-.folder:active{background:#ffffff33}
-.c1{left:3%}
-.c2{left:35%}
-.c3{left:67%}
-.r1{top:56%}
-.r2{top:67%}
-.r3{top:78%}
-.search{position:absolute;top:49%;left:25%;width:57%;height:5%;background:transparent;border:0;color:white;font-size:16px}
-.search:focus{background:#073426}
-#catalog{max-width:1000px;margin:auto;padding:16px}
-.book{padding:18px;margin:12px 0;background:#103d2c;border:1px solid #d5b467;border-radius:12px}
-.actions{display:flex;gap:10px}
-.actions a,button.back{flex:1;background:#194b35;color:#f5dfa8;border:1px solid #d5b467;border-radius:8px;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
-#status{text-align:center;padding:15px}
+body{margin:0;background:#041e16;color:#f5dfa8;font-family:Arial}
+main{max-width:1100px;margin:auto}
+img{width:100%;display:block}
+nav{text-align:center;padding:10px}
+button,a,input{padding:12px;margin:4px;border-radius:8px;font-size:16px}
+button,a{background:#194b35;color:#f5dfa8;border:1px solid #d5b467;text-decoration:none}
+article{padding:16px;margin:12px;border:1px solid #d5b467;border-radius:12px;background:#103d2c}
+#reader{position:fixed;inset:0;background:#041e16;display:flex;flex-direction:column}
+#view{flex:1;overflow:auto;background:#ccc}
+canvas{display:block;margin:auto}
 [hidden]{display:none!important}
 </style>
-</head>
 <body>
-
-<div class="home" id="home">
-
-<img class="design"
-src="file_000000000a048246a5a3c182aa9edf16.png"
-alt="Китобхонаи Шайхул ислом муҷаддид Абу Муҳаммад Маданӣ, алломаи Хуросон">
-
-<input class="search" id="search"
-type="search" aria-label="Ҷустуҷӯи китоб">
-
-<button class="folder c1 r1"
-aria-label="Ҳамаи китобҳо"
-onclick="show('all')"></button>
-
-<button class="folder c2 r1"
-aria-label="Тавҳид"
-onclick="show('Тавҳид')"></button>
-
-<button class="folder c3 r1"
-aria-label="Ақида"
-onclick="show('Ақида')"></button>
-
-<button class="folder c1 r2"
-aria-label="Фиқҳ"
-onclick="show('Фиқҳ')"></button>
-
-<button class="folder c2 r2"
-aria-label="Ҳадисҳо"
-onclick="show('Ҳадисҳо')"></button>
-
-<button class="folder c3 r2"
-aria-label="Сира ва таърих"
-onclick="show('Сира ва таърих')"></button>
-
-<button class="folder c1 r3"
-aria-label="Китобҳои русӣ"
-onclick="show('ru')"></button>
-
-<button class="folder c2 r3"
-aria-label="Китобҳои форсӣ"
-onclick="show('fa')"></button>
-
-<button class="folder c3 r3"
-aria-label="Китобҳои ӯзбекӣ"
-onclick="show('uz')"></button>
-
-</div>
-
-<div id="status">Китобҳо бор мешаванд...</div>
-
-<section id="catalog" hidden>
-
-<button class="back" onclick="goHome()">
-⌂ Саҳифаи асосӣ
-</button>
-
+<main>
+<img src="file_000000000a048246a5a3c182aa9edf16.png">
+<nav>
+<input id="search" placeholder="Ҷустуҷӯи китоб" oninput="show('all')">
+<div id="folders"></div>
+<button onclick="show('recent')">Идомаи мутолиа</button>
+<p id="status"></p>
+</nav>
 <h2 id="heading"></h2>
-
-<div id="books"></div>
-
+<div id="list"></div>
+</main>
+<section id="reader" hidden>
+<nav>
+<button onclick="closeBook()">Бозгашт</button>
+<button onclick="mark()">Хатчӯб</button>
+<button onclick="restore()">Кушодани хатчӯб</button>
+<a id="download">Боргирӣ</a>
+<p id="title"></p>
+</nav>
+<div id="view"><canvas id="canvas"></canvas></div>
+<nav>
+<button onclick="move(-1)">◀</button>
+<span id="number"></span>
+<button onclick="move(1)">▶</button>
+<button onclick="scale(-0.2)">−</button>
+<button onclick="scale(0.2)">+</button>
+</nav>
 </section>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-let books=[];
-let selected="all";
-
-const search=document.getElementById("search");
-const catalog=document.getElementById("catalog");
-const list=document.getElementById("books");
-
-const names={
-all:"Ҳамаи китобҳо",
-ru:"Китобҳои русӣ",
-fa:"Китобҳои форсӣ",
-uz:"Китобҳои ӯзбекӣ"
-};
-
-function norm(value){
-return String(value||"").normalize("NFC").toLowerCase().trim();
-}
-
-function language(book){
-const lang=norm(book.language||book.lang||"tg");
-const cat=norm(book.category);
-
-if(["ru","русӣ","русский"].includes(lang)||cat==="китобҳои русӣ")return "ru";
-if(["fa","форсӣ"].includes(lang)||cat==="китобҳои форсӣ")return "fa";
-if(["uz","ӯзбекӣ"].includes(lang)||cat==="китобҳои ӯзбекӣ")return "uz";
-
-return "tg";
-}
-
-function show(category,scroll=true){
-
-selected=category;
-catalog.hidden=false;
-
-document.getElementById("heading").textContent=
-names[category]||category;
-
-list.replaceChildren();
-
-const query=norm(search.value);
-
-const filtered=books.filter(book=>{
-
-const matches=
-category==="all"||
-(["ru","fa","uz"].includes(category)
-?language(book)===category
-:language(book)==="tg"&&norm(book.category)===norm(category));
-
-return matches&&norm(
-(book.id||"")+" "+(book.name||book.title||"")
-).includes(query);
-
+const $=id=>document.getElementById(id);
+let books=[],book,pdf,page=1,zoom=1,busy=false,selected="all";
+const cats=["Ҳамаи китобҳо","Тавҳид","Ақида","Фиқҳ","Ҳадисҳо","Сира ва таърих","Китобҳои русӣ","Китобҳои форсӣ","Китобҳои ӯзбекӣ","Раддия"];
+cats.forEach((c,i)=>{
+let b=document.createElement("button");
+b.textContent=c;
+b.onclick=()=>show(i?c:"all");
+$("folders").append(b);
 });
-
-if(!filtered.length){
-list.textContent="Дар ин бахш китоб ёфт нашуд.";
+const extra=[
+["037","Зоту анват","Тавҳид","Зоту анват (1).pdf"],
+["038","Рисолае дар маънои Ла илаҳа илла Аллоҳ","Тавҳид","Рисолае_дар_маънои_Ла_Илаҳа_илла_Аллоҳ_2.pdf"],
+["039","Шартҳои Ла илаҳа илла Аллоҳ ва далелҳои он","Тавҳид","Шартҳои_Ла_Илаҳа_илла_Аллоҳ_ва_далелҳои_он_6.pdf"],
+["040","Шартҳои намоз, рукнҳо ва воҷиботи он","Фиқҳ","Шартҳои_намоз,_рукнҳо_ва_воҷиботи_он.pdf"]
+].map(([id,name,category,file])=>({id,name:id+" — "+name,category,file}));
+const url=b=>encodeURIComponent(b.file);
+function saved(b){
+try{return JSON.parse(localStorage.getItem("reading:"+b.file)||"{}")}
+catch(e){return {}}
 }
-
-filtered.forEach(book=>{
-
-const card=document.createElement("article");
-card.className="book";
-
-const title=document.createElement("h3");
-title.textContent=book.name||book.title||"Китоб";
-
-const url=String(book.file).split("/")
-.map(encodeURIComponent).join("/");
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const read=document.createElement("a");
-read.href=url;
-read.target="_blank";
-read.rel="noopener";
-read.textContent="📖 Хондан";
-
-const download=document.createElement("a");
-download.href=url;
-download.download=book.file.split("/").pop();
-download.textContent="⬇ Боргирӣ";
-
-actions.append(read,download);
-card.append(title,actions);
-list.appendChild(card);
-
+function save(add={}){
+try{localStorage.setItem("reading:"+book.file,JSON.stringify({...saved(book),page,total:pdf.numPages,...add}))}catch(e){}
+}
+function show(c){
+selected=c;
+$("heading").textContent=c==="all"?cats[0]:c==="recent"?"Идомаи мутолиа":c;
+$("list").replaceChildren();
+let q=$("search").value.toLowerCase();
+books.filter(b=>(c==="all"||b.category===c||(c==="recent"&&saved(b).page))&&b.name.toLowerCase().includes(q)).forEach(b=>{
+let a=document.createElement("article");
+let h=document.createElement("h3");
+h.textContent=b.name;
+let r=document.createElement("button");
+r.textContent=saved(b).page?"Идома аз "+saved(b).page:"Хондан";
+r.onclick=()=>openBook(b);
+let d=document.createElement("a");
+d.href=url(b);
+d.download=b.file;
+d.textContent="Боргирӣ";
+a.append(h,r,d);
+$("list").append(a);
 });
-
-if(scroll){
-catalog.scrollIntoView({behavior:"smooth"});
 }
-}
-
-function goHome(){
-catalog.hidden=true;
-search.value="";
-window.scrollTo({top:0,behavior:"smooth"});
-}
-
-search.addEventListener("input",()=>{
-show("all",false);
-});
-
-search.addEventListener("keydown",event=>{
-if(event.key==="Enter"){
-show("all");
-search.blur();
-}
-});
-
-async function loadBooks(){
+async function openBook(b){
+if(busy)return;
+busy=true;
+book=b;
+pdf=null;
+zoom=1;
+$("reader").hidden=false;
+$("title").textContent=b.name;
+$("download").href=url(b);
+$("download").download=b.file;
 try{
-
-const response=await fetch("books.json",{cache:"no-store"});
-
-if(!response.ok)throw new Error();
-
-const data=await response.json();
-const items=Array.isArray(data)?data:data.books;
-const seen=new Set();
-
-books=items.filter(book=>{
-if(!book||!book.file||seen.has(book.file))return false;
-seen.add(book.file);
-return true;
+pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+pdf=await pdfjsLib.getDocument({url:url(b),isEvalSupported:false}).promise;
+page=Math.min(pdf.numPages,Math.max(1,saved(b).page||1));
+await draw();
+}catch(e){alert("Китоб кушода нашуд");$("reader").hidden=true}
+finally{busy=false}
+}
+async function draw(){
+let p=await pdf.getPage(page);
+let v=p.getViewport({scale:1});
+v=p.getViewport({scale:Math.max(0.3,($("view").clientWidth-16)/v.width)*zoom});
+let c=$("canvas");
+c.width=v.width;
+c.height=v.height;
+await p.render({canvasContext:c.getContext("2d"),viewport:v}).promise;
+$("number").textContent=page+" / "+pdf.numPages+" · "+Math.round(page/pdf.numPages*100)+"%";
+$("view").scrollTop=0;
+save();
+}
+async function move(n){
+if(!pdf||busy)return;
+busy=true;
+try{page=Math.max(1,Math.min(pdf.numPages,page+n));await draw()}
+finally{busy=false}
+}
+async function scale(n){
+if(!pdf||busy)return;
+busy=true;
+try{zoom=Math.max(0.6,Math.min(3,zoom+n));await draw()}
+finally{busy=false}
+}
+function mark(){
+if(pdf&&!busy){save({mark:page});alert("Хатчӯб сабт шуд")}
+}
+function restore(){
+if(pdf&&!busy&&saved(book).mark)move(saved(book).mark-page);
+}
+function closeBook(){
+if(busy)return;
+if(pdf){save();pdf.destroy();pdf=null}
+$("reader").hidden=true;
+show(selected);
+}
+async function load(){
+try{
+let r=await fetch("books.json",{cache:"no-store"});
+let data=await r.json();
+books=[...new Map([...data,...extra].map(b=>[b.file,b])).values()];
+books.forEach(b=>{
+if(["001","005","018"].includes(b.id))b.category="Раддия";
 });
-
-document.getElementById("status").textContent=
-"Шумораи умумии китобҳо: "+books.length;
-
-if(!catalog.hidden)show(selected,false);
-
-}catch(error){
-
-document.getElementById("status").textContent=
-"Хатогӣ дар боркунии китобҳо.";
-
+$("status").textContent="Шумораи китобҳо: "+books.length;
+show("all");
+}catch(e){$("status").textContent="Хатогӣ дар боркунии китобҳо"}
 }
-}
-
-loadBooks();
+load();
 </script>
-
 </body>
 </html>
 
