@@ -17,62 +17,49 @@ body{margin:0;background:#041e16;color:#f5dfa8;font-family:Arial,sans-serif}
 .r1{top:56%}
 .r2{top:67%}
 .r3{top:78%}
+.rad{position:absolute;left:35%;top:89%;width:30%;height:8%;background:linear-gradient(145deg,#173e2c,#052419);border:2px solid #d5b467;border-radius:10px;color:#f5dfa8;font-size:clamp(12px,3vw,26px);font-weight:bold;cursor:pointer}
 .search{position:absolute;top:49%;left:25%;width:57%;height:5%;background:transparent;border:0;color:white;font-size:16px}
 .search:focus{background:#073426}
 #catalog{max-width:1000px;margin:auto;padding:16px}
 .book{padding:18px;margin:12px 0;background:#103d2c;border:1px solid #d5b467;border-radius:12px}
 .actions{display:flex;gap:10px}
-.actions a,button.back{flex:1;background:#194b35;color:#f5dfa8;border:1px solid #d5b467;border-radius:8px;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
+.actions a,.back{flex:1;background:#194b35;color:#f5dfa8;border:1px solid #d5b467;border-radius:8px;padding:12px;text-align:center;text-decoration:none;cursor:pointer}
 #status{text-align:center;padding:15px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
 
-<div class="home" id="home">
+<div class="home">
 
 <img class="design"
 src="file_000000000a048246a5a3c182aa9edf16.png"
-alt="Китобхонаи Шайхул ислом муҷаддид Абу Муҳаммад Маданӣ, алломаи Хуросон">
+alt="Китобхонаи Абу Муҳаммад Маданӣ">
 
 <input class="search" id="search"
-type="search" aria-label="Ҷустуҷӯи китоб">
+type="search" aria-label="Ҷустуҷӯ">
 
-<button class="folder c1 r1"
-aria-label="Ҳамаи китобҳо"
-onclick="show('all')"></button>
+<button class="folder c1 r1" aria-label="Ҳамаи китобҳо" onclick="show('all')"></button>
 
-<button class="folder c2 r1"
-aria-label="Тавҳид"
-onclick="show('Тавҳид')"></button>
+<button class="folder c2 r1" aria-label="Тавҳид" onclick="show('Тавҳид')"></button>
 
-<button class="folder c3 r1"
-aria-label="Ақида"
-onclick="show('Ақида')"></button>
+<button class="folder c3 r1" aria-label="Ақида" onclick="show('Ақида')"></button>
 
-<button class="folder c1 r2"
-aria-label="Фиқҳ"
-onclick="show('Фиқҳ')"></button>
+<button class="folder c1 r2" aria-label="Фиқҳ" onclick="show('Фиқҳ')"></button>
 
-<button class="folder c2 r2"
-aria-label="Ҳадисҳо"
-onclick="show('Ҳадисҳо')"></button>
+<button class="folder c2 r2" aria-label="Ҳадисҳо" onclick="show('Ҳадисҳо')"></button>
 
-<button class="folder c3 r2"
-aria-label="Сира ва таърих"
-onclick="show('Сира ва таърих')"></button>
+<button class="folder c3 r2" aria-label="Сира ва таърих" onclick="show('Сира ва таърих')"></button>
 
-<button class="folder c1 r3"
-aria-label="Китобҳои русӣ"
-onclick="show('ru')"></button>
+<button class="folder c1 r3" aria-label="Китобҳои русӣ" onclick="show('ru')"></button>
 
-<button class="folder c2 r3"
-aria-label="Китобҳои форсӣ"
-onclick="show('fa')"></button>
+<button class="folder c2 r3" aria-label="Китобҳои форсӣ" onclick="show('fa')"></button>
 
-<button class="folder c3 r3"
-aria-label="Китобҳои ӯзбекӣ"
-onclick="show('uz')"></button>
+<button class="folder c3 r3" aria-label="Китобҳои ӯзбекӣ" onclick="show('uz')"></button>
+
+<button class="rad" onclick="show('Раддия')">
+📁 Раддия
+</button>
 
 </div>
 
@@ -85,12 +72,12 @@ onclick="show('uz')"></button>
 </button>
 
 <h2 id="heading"></h2>
-
 <div id="books"></div>
 
 </section>
 
 <script>
+
 let books=[];
 let selected="all";
 
@@ -105,16 +92,46 @@ fa:"Китобҳои форсӣ",
 uz:"Китобҳои ӯзбекӣ"
 };
 
+const newBooks=[
+{
+id:"037",
+name:"037 — Зоту анват",
+category:"Тавҳид",
+file:"Зоту анват (1).pdf"
+},
+{
+id:"038",
+name:"038 — Рисолае дар маънои Ла илаҳа илла Аллоҳ",
+category:"Тавҳид",
+file:"Рисолае_дар_маънои_Ла_Илаҳа_илла_Аллоҳ_2.pdf"
+},
+{
+id:"039",
+name:"039 — Шартҳои Ла илаҳа илла Аллоҳ ва далелҳои он",
+category:"Тавҳид",
+file:"Шартҳои_Ла_Илаҳа_илла_Аллоҳ_ва_далелҳои_он_6.pdf"
+},
+{
+id:"040",
+name:"040 — Шартҳои намоз, рукнҳо ва воҷиботи он",
+category:"Фиқҳ",
+file:"Шартҳои_намоз,_рукнҳо_ва_воҷиботи_он.pdf"
+}
+];
+
 function norm(value){
 return String(value||"").normalize("NFC").toLowerCase().trim();
 }
 
 function language(book){
-const lang=norm(book.languagebook.lang"tg");
+
+const lang=norm(book.language||book.lang||"tg");
 const cat=norm(book.category);
 
 if(["ru","русӣ","русский"].includes(lang)||cat==="китобҳои русӣ")return "ru";
+
 if(["fa","форсӣ"].includes(lang)||cat==="китобҳои форсӣ")return "fa";
+
 if(["uz","ӯзбекӣ"].includes(lang)||cat==="китобҳои ӯзбекӣ")return "uz";
 
 return "tg";
@@ -125,8 +142,7 @@ function show(category,scroll=true){
 selected=category;
 catalog.hidden=false;
 
-document.getElementById("heading").textContent=
-names[category]||category;
+document.getElementById("heading").textContent=names[category]||category;
 
 list.replaceChildren();
 
@@ -134,14 +150,23 @@ const query=norm(search.value);
 
 const filtered=books.filter(book=>{
 
-const matches=
-category==="all"||
+let matches=category==="all"||
 (["ru","fa","uz"].includes(category)
 ?language(book)===category
 :language(book)==="tg"&&norm(book.category)===norm(category));
 
+if(category==="Раддия"){
+
+const title=norm(book.name||book.title);
+
+matches=matches||
+title.includes("кашфи шуб")||
+title.includes("дифоъ аз саҳоба");
+
+}
+
 return matches&&norm(
-(book.id"")+" "+(book.namebook.title||"")
+(book.id||"")+" "+(book.name||book.title||"")
 ).includes(query);
 
 });
@@ -156,10 +181,9 @@ const card=document.createElement("article");
 card.className="book";
 
 const title=document.createElement("h3");
-title.textContent=book.namebook.title"Китоб";
+title.textContent=book.name||book.title||"Китоб";
 
-const url=String(book.file).split("/")
-.map(encodeURIComponent).join("/");
+const url=String(book.file).split("/").map(encodeURIComponent).join("/");
 
 const actions=document.createElement("div");
 actions.className="actions";
@@ -184,12 +208,16 @@ list.appendChild(card);
 if(scroll){
 catalog.scrollIntoView({behavior:"smooth"});
 }
+
 }
 
 function goHome(){
+
 catalog.hidden=true;
 search.value="";
+
 window.scrollTo({top:0,behavior:"smooth"});
+
 }
 
 search.addEventListener("input",()=>{
@@ -204,6 +232,7 @@ search.blur();
 });
 
 async function loadBooks(){
+
 try{
 
 const response=await fetch("books.json",{cache:"no-store"});
@@ -211,13 +240,18 @@ const response=await fetch("books.json",{cache:"no-store"});
 if(!response.ok)throw new Error();
 
 const data=await response.json();
+
 const items=Array.isArray(data)?data:data.books;
+
 const seen=new Set();
 
-books=items.filter(book=>{
-if(!book!book.fileseen.has(book.file))return false;
+books=[...items,...newBooks].filter(book=>{
+
+if(!book||!book.file||seen.has(book.file))return false;
+
 seen.add(book.file);
 return true;
+
 });
 
 document.getElementById("status").textContent=
@@ -231,9 +265,11 @@ document.getElementById("status").textContent=
 "Хатогӣ дар боркунии китобҳо.";
 
 }
+
 }
 
 loadBooks();
+
 </script>
 
 </body>
