@@ -19,7 +19,8 @@ function icon(name){
 }
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
 const labels={all:'Ҳамаи китобҳо',new:'Китобҳои нав'}
-const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield','Китобҳои русӣ':'language','Китобҳои форсӣ':'language','Китобҳои ӯзбекӣ':'language'}
+const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield'}
+const languages={'Китобҳои русӣ':'ru','Китобҳои форсӣ':'fa','Китобҳои ӯзбекӣ':'uz'}
 const key='madani.library.v1'
 let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
@@ -28,7 +29,7 @@ let books=[],selected='new',recent=[]
 function group(k){
  if(k==='all')return books
  if(k==='new')return recent
- return books.filter(b=>b.category===k||b.also?.includes(k))
+ return books.filter(b=>b.category===k||b.also?.includes(k)||(languages[k]&&b.language===languages[k]))
 }
 function fold(s){return s.toLowerCase().normalize('NFC').replace(/[қғҳҷӯӣё]/g,x=>({'қ':'к','ғ':'г','ҳ':'х','ҷ':'ч','ӯ':'у','ӣ':'и','ё':'е'}[x])).replace(/[^\p{L}\d]+/gu,' ').trim()}
 function title(b){return b.name.replace(/^\d+\s*—\s*/,'')}
@@ -41,13 +42,14 @@ function img(b){
  return el
 }
 function nav(){
- for(const [k,n] of Object.entries(topics)){
-  if(!group(k).length)continue
+ function add(section,k,n){
   const el=btn('','',null)
   el.dataset.key=k
   el.innerHTML='<i>'+icon(n)+'</i><span>'+k+'</span><b></b>'
-  $('topics').append(el)
+  $(section).append(el)
  }
+ for(const [k,n] of Object.entries(topics))if(group(k).length)add('topics',k,n)
+ for(const k of Object.keys(languages))add('languages',k,'language')
  document.querySelectorAll('nav [data-key]').forEach(el=>{
   el.onclick=()=>choose(el.dataset.key)
  })
@@ -110,7 +112,10 @@ function render(){
  $('more').hidden=!q&&selected==='all'||!items.length
  $('empty').hidden=!!items.length
  if(!items.length){
-  $('empty').textContent=q?'Китоб ёфт нашуд. Ном ё рақами дигарро ҷустуҷӯ кунед.':'Дар ин бахш ҳоло китоб нест.'
+  $('empty').innerHTML=icon(q?'find':'book')
+  const message=document.createElement('p')
+  message.textContent=q?'Китоб ёфт нашуд. Ном ё рақами дигарро ҷустуҷӯ кунед.':'Дар ин бахш ҳоло китоб нест.'
+  $('empty').append(message)
   $('empty').append(btn('Ҳамаи китобҳо','primary',()=>choose('all')))
  }
 }

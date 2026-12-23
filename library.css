@@ -38,11 +38,22 @@ nav button:hover,.end button:hover,.actions a:hover{border-color:var(--gold)}
 nav button[aria-pressed=true],nav button[aria-pressed=true]:hover,.actions button,.primary{background:linear-gradient(135deg,#ffe6ab,#e7bc6c);color:var(--ink);border-color:#ffdf9c}
 nav button[aria-pressed=true] svg{color:inherit}
 nav button[aria-pressed=true] b{color:var(--ink);background:#9066182a}
-#topics{grid-template-columns:repeat(auto-fit,minmax(146px,1fr));margin-top:12px}
-#topics:empty{display:none}
-#topics button{font-size:14px;min-height:48px;padding:7px 6px;gap:7px}
-#topics svg{width:19px}
-#topics b{font-size:12px}
+.sections{margin-top:12px}
+#topics{display:flex;flex-wrap:wrap}
+#topics button{flex:1 1 0;min-width:0}
+.sections:empty{display:none}
+.sections button{font-size:14px;min-height:48px;padding:7px 6px;gap:7px}
+.sections svg{width:19px}
+.sections b{font-size:12px}
+#languages button{position:relative;isolation:isolate;overflow:hidden}
+#languages button:before,#languages button:after{
+ content:"";position:absolute;z-index:-1;top:50%;width:28px;height:56px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 0 64 32 32 64 0 32ZM9.4 9.4H54.6V54.6H9.4ZM32 6 39 25 58 32 39 39 32 58 25 39 6 32 25 25Z' fill='none' stroke='%23f8d48c'/%3E%3C/svg%3E") left center/auto 100% no-repeat;opacity:.28
+}
+#languages button:before{left:0;transform:translateY(-50%) scaleX(-1)}
+#languages button:after{right:0;transform:translateY(-50%)}
+#languages [aria-pressed=true]:before,#languages [aria-pressed=true]:after{filter:brightness(.25)}
+#empty>svg{color:var(--gold);width:36px;height:36px;margin:0 auto 12px}
 #results{scroll-margin:15px}
 .heading{display:flex;align-items:center;gap:22px;padding:26px 0 17px}
 h2{font-size:clamp(25px,2.2vw,34px);line-height:1.2;overflow-wrap:anywhere}
@@ -100,7 +111,6 @@ body:has(dialog[open]){overflow:hidden}
 @media(min-width:1161px){.banner img{min-width:650px}}
 @media(max-width:1160px){
  #list{grid-template-columns:repeat(2,minmax(0,1fr))}
- #topics{grid-template-columns:repeat(3,1fr)}
  nav button{font-size:14px}
  .book{grid-template-columns:min(31%,125px) minmax(0,1fr)}
  .banner img{min-width:510px}
@@ -111,7 +121,8 @@ body:has(dialog[open]){overflow:hidden}
  h1{font-size:3.8vw}
  .eyebrow,.byline{font-size:16px}
  .searchbox{margin-top:14px;height:46px}
- nav,#topics{gap:8px}
+ nav{gap:8px}
+ #topics button{flex-basis:30%}
  nav button{gap:6px;padding:7px}
  .book{padding:12px;gap:12px}
  #list{gap:12px}
@@ -128,11 +139,12 @@ body:has(dialog[open]){overflow:hidden}
  .searchbox{margin-top:12px}
  #mainnav{grid-template-columns:1fr 1fr;margin-top:12px}
  #aboutBtn{grid-column:1/-1;min-height:44px}
- #topics{margin-top:9px;grid-template-columns:repeat(3,1fr)}
- #topics button{display:grid;grid-template-columns:1fr 1fr;justify-items:center;column-gap:3px;row-gap:4px;padding:7px 2px;font-size:13px}
- #topics button span{grid-area:2/1/3/3}
- #topics button i{justify-self:end}
- #topics button b{justify-self:start;background:none;padding:1px 3px}
+ .sections{margin-top:9px}
+ #languages button:before,#languages button:after{top:31%;width:16px;height:32px}
+ .sections button{display:grid;grid-template-columns:1fr 1fr;justify-items:center;column-gap:3px;row-gap:4px;padding:7px 2px;font-size:13px}
+ .sections button span{grid-area:2/1/3/3}
+ .sections button i{justify-self:end}
+ .sections button b{justify-self:start;background:none;padding:1px 3px}
  #list{grid-template-columns:1fr}
  .book{grid-template-columns:min(30%,119px) minmax(0,1fr);gap:15px;padding:14px}
  .heading{gap:14px;padding:20px 0 14px;flex-wrap:wrap}
@@ -150,7 +162,7 @@ body:has(dialog[open]){overflow:hidden}
  nav button{font-size:13px;gap:5px;padding:5px 2px;min-height:49px}
  nav svg{width:18px}
  nav b{font-size:12px;min-width:19px;padding:4px}
- #topics button{font-size:12px}
+ .sections button{font-size:12px}
  .book{padding:11px;gap:12px}
  .meta{font-size:12px;gap:5px}
  h3{font-size:15px}
@@ -162,7 +174,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:356px){
  #mainnav button{font-size:12px}
  #mainnav i,.actions button svg{display:none}
- #topics button{font-size:11px}
+ .sections button{font-size:11px}
  .meta{font-size:11px}
  .actions{gap:5px}
  .heading .ornament{display:none}
