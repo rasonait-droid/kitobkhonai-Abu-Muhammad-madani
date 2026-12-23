@@ -3,7 +3,6 @@ const paths={
  books:'M4 4v16M8 4v16M3 7h6M3 17h6M12 5l4-1 5 15-4 1z',
  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
  star:'m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z',
- heart:'M20.8 5.9a5.4 5.4 0 0 0-7.6 0L12 7.1l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 22l8.8-8.5a5.4 5.4 0 0 0 0-7.6Z',
  find:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6M12 7v.2',
  kaaba:'m2 6 10-4 10 4v12l-10 4-10-4zM2 6l10 4 10-4M2 10l10 4 10-4M12 10v12',
@@ -19,16 +18,15 @@ function icon(name){
  return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
 }
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
-const labels={all:'Ҳамаи китобҳо',new:'Китобҳои нав',fav:'Дӯстдоштаҳо'}
+const labels={all:'Ҳамаи китобҳо',new:'Китобҳои нав'}
 const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield','Китобҳои русӣ':'language','Китобҳои форсӣ':'language','Китобҳои ӯзбекӣ':'language'}
 const key='madani.library.v1'
-let state={fav:[],pages:{},last:null}
+let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('storage').hidden=false}}
 let books=[],selected='new',recent=[]
 function group(k){
  if(k==='all')return books
- if(k==='fav')return books.filter(b=>state.fav.includes(b.id))
  if(k==='new')return recent
  return books.filter(b=>b.category===k||b.also?.includes(k))
 }
@@ -70,29 +68,13 @@ function counts(){
 function card(b){
  const item=document.createElement('article')
  item.className='book';item.dataset.id=b.id
- item.innerHTML='<button class="cover"></button><div class="details"><div class="meta"><span></span><small></small><button class="fav"></button></div><h3></h3><div class="actions"><button></button><a></a></div></div>'
+ item.innerHTML='<button class="cover"></button><div class="details"><div class="meta"><span></span><small></small></div><h3></h3><div class="actions"><button></button><a></a></div></div>'
  const find=s=>item.querySelector(s)
  const cover=find('.cover')
  cover.append(img(b));cover.setAttribute('aria-label','Хондан — '+title(b))
  cover.onclick=()=>openBook(b)
  find('.meta span').textContent='№'+b.id
  find('small').textContent=b.pages+' саҳифа'
- const fav=find('.fav')
- fav.innerHTML=icon('heart')
- function update(){
-  const yes=state.fav.includes(b.id)
-  fav.setAttribute('aria-pressed',yes)
-  fav.title=yes?'Аз дӯстдоштаҳо гирифтан':'Ба дӯстдоштаҳо илова кардан'
-  fav.setAttribute('aria-label',fav.title+' — '+title(b))
- }
- update()
- fav.onclick=()=>{
-  if(state.fav.includes(b.id))state.fav=state.fav.filter(id=>id!==b.id)
-  else state.fav.push(b.id)
-  save()
-  if(selected==='fav'&&!$('query').value.trim())render()
-  else{update();counts()}
- }
  find('h3').textContent=title(b)
  const read=find('.actions button')
  read.innerHTML=icon('book')+(state.pages[b.id]>1?'Идома · '+state.pages[b.id]:'Хондан')
@@ -128,7 +110,7 @@ function render(){
  $('more').hidden=!q&&selected==='all'||!items.length
  $('empty').hidden=!!items.length
  if(!items.length){
-  $('empty').textContent=q?'Китоб ёфт нашуд. Ном ё рақами дигарро ҷустуҷӯ кунед.':'Барои илова кардани китоб ба дӯстдоштаҳо нишонаи дилро пахш кунед.'
+  $('empty').textContent=q?'Китоб ёфт нашуд. Ном ё рақами дигарро ҷустуҷӯ кунед.':'Дар ин бахш ҳоло китоб нест.'
   $('empty').append(btn('Ҳамаи китобҳо','primary',()=>choose('all')))
  }
 }
