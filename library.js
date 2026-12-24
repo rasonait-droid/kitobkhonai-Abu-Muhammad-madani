@@ -28,16 +28,16 @@ const key='madani.library.v1'
 let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('storage').hidden=false}}
-// Retain saved reading positions when the two editions change catalog numbers.
-if(!state.omuzishRenumbered){
- for(const [previous,next] of [['006','106'],['101','107']]){
-  if(state.pages[previous]!=null){
-   state.pages[next]=state.pages[previous]
-   delete state.pages[previous]
-  }
-  if(state.last===previous)state.last=next
- }
- state.omuzishRenumbered=true
+// Migrate by edition, including browsers that skipped the previous release.
+if(!state.sequence101){
+ const old=state.omuzishRenumbered
+   ? {'100':'006','106':'100','107':'101'}
+   : {'100':'006','006':'100','101':'101'}
+ const pages={}
+ for(const [id,page] of Object.entries(state.pages))pages[old[id]||id]=page
+ state.pages=pages
+ state.last=old[state.last]||state.last
+ state.sequence101=true
  save()
 }
 let books=[],selected='new',recent=[]
