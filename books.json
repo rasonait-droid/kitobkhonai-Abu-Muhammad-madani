@@ -374,5 +374,87 @@
     "category": "Фиқҳ",
     "file": "051-Siyosati-shari.pdf",
     "pages": 4
+  },
+  {
+    "id": "052",
+    "name": "052 — Тарҷимаи ҳоли Абу Муҳаммад Маданӣ",
+    "category": "Сира ва таърих",
+    "file": "052-Tarjimai-holi-Abu-Muhammad-Madani.pdf",
+    "pages": 5
+  },
+  {
+    "id": "053",
+    "name": "053 — Шиносонидани мазҳаби Ҷомӣ (Мадхалӣ) ба мардуми омӣ",
+    "category": "Раддия",
+    "file": "053-Shinosonidani-mazhabi-Jomi.pdf",
+    "pages": 50
+  },
+  {
+    "id": "054",
+    "name": "054 — Далелҳои тавҳид — 50 саволу ҷавоб аз яктопарастӣ",
+    "category": "Тавҳид",
+    "file": "054-Dalelhoi-tavhid.pdf",
+    "pages": 50
+  },
+  {
+    "id": "055",
+    "name": "055 — Ҳукми торики салот ва ҳукми касе, ки як намозро қасдан тарк мекунад",
+    "category": "Ақида",
+    "file": "055-Hukmi-toriki-salot-2026.pdf",
+    "pages": 122,
+    "also": [
+      "Фиқҳ"
+    ]
+  },
+  {
+    "id": "056",
+    "name": "056 — Шарҳи қасидаи сунния",
+    "category": "Ақида",
+    "file": "056-Sharhi-qasidai-sunniya.pdf",
+    "pages": 118
+  },
+  {
+    "id": "057",
+    "name": "057 — Кашфи шубҳаи шайтонӣ дар такфири эҳтиётӣ ва ҳукми мактабҳои дунявӣ",
+    "category": "Ақида",
+    "file": "057-Kashfi-shubhai-shaytoni-2025.pdf",
+    "pages": 29,
+    "also": [
+      "Раддия"
+    ]
+  },
+  {
+    "id": "058",
+    "name": "058 — Мазаммати аҳли бидъат ва дурӣ аз онҳо",
+    "category": "Ақида",
+    "file": "058-Mazammati-ahli-bidat.pdf",
+    "pages": 49,
+    "also": [
+      "Раддия"
+    ]
+  },
+  {
+    "id": "059",
+    "name": "059 — Ҳукми намоз аз пушти имоми мубтадеъ ва мастурулҳол",
+    "category": "Фиқҳ",
+    "file": "059-Hukmi-namoz-az-pushti-imom.pdf",
+    "pages": 30
+  },
+  {
+    "id": "060",
+    "name": "060 — Ихтисори масъалаи имон ва зикри фирқаҳо",
+    "category": "Ақида",
+    "file": "060-Ikhtisori-masalai-imon.pdf",
+    "pages": 3
+  },
+  {
+    "id": "061",
+    "name": "061 — Ашоъира ва Мотуридӣ аз аҳли суннат вал ҷамоъат нестанд",
+    "category": "Раддия",
+    "file": "061-Ashoira-va-Moturidi.pdf",
+    "pages": 17,
+    "also": [
+      "Ақида"
+    ]
   }
 ]
