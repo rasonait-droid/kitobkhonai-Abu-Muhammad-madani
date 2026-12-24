@@ -640,5 +640,52 @@
     "category": "Фиқҳ",
     "file": "085-Hukmi-musiqi.pdf",
     "pages": 17
+  },
+  {
+    "id": "086",
+    "name": "086 — Шарҳи қавоиди чаҳоргона",
+    "category": "Тавҳид",
+    "file": "086-Sharhi-qavoidi-chahorgona.pdf",
+    "pages": 55
+  },
+  {
+    "id": "087",
+    "name": "087 — Кашфи шубҳа дар куфр ба тоғут",
+    "category": "Раддия",
+    "file": "087-Kashfi-shubha-dar-kufr-ba-toghut.pdf",
+    "pages": 32,
+    "also": [
+      "Тавҳид"
+    ]
+  },
+  {
+    "id": "088",
+    "name": "088 — Кашфи шубуҳот дар ҳукми Абу Ҳанифа",
+    "category": "Раддия",
+    "file": "088-Kashfi-shubuhot-dar-hukmi-Abu-Hanifa.pdf",
+    "pages": 15,
+    "also": [
+      "Ақида"
+    ]
+  },
+  {
+    "id": "089",
+    "name": "089 — Ҳукми авлоди куффор дар дунё ва охират ва рад ба Сӯҳроби Одилиён дар ин масъала",
+    "category": "Ақида",
+    "file": "089-Hukmi-avlodi-kuffor.pdf",
+    "pages": 13,
+    "also": [
+      "Раддия"
+    ]
+  },
+  {
+    "id": "090",
+    "name": "090 — Таҳқиқи такфири Имом Аҳмад Маъмунро",
+    "category": "Ақида",
+    "file": "090-Tahqiqi-takfiri-Imom-Ahmad.pdf",
+    "pages": 29,
+    "also": [
+      "Сира ва таърих"
+    ]
   }
 ]
