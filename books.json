@@ -781,5 +781,21 @@
     "editionGroup": "omuzish",
     "keywords": "Омӯзиши Ла илаҳа илла Аллоҳ",
     "cover": "101"
+  },
+  {
+    "id": "102",
+    "name": "102 — Разъяснение нарушающего Ислам",
+    "category": "Китобҳои русӣ",
+    "language": "ru",
+    "file": "102-Razyasnenie-narushayushchego-Islam-ru.pdf",
+    "pages": 37
+  },
+  {
+    "id": "103",
+    "name": "103 — Послание о смысле тагута",
+    "category": "Китобҳои русӣ",
+    "language": "ru",
+    "file": "103-Poslanie-o-smysle-taguta-ru.pdf",
+    "pages": 14
   }
 ]
