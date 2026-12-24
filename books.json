@@ -805,5 +805,29 @@
     "language": "ru",
     "file": "104-Raskrytie-somneniy-ru.pdf",
     "pages": 22
+  },
+  {
+    "id": "105",
+    "name": "105 — Условия намаза, его столпы и обязательные действия",
+    "category": "Китобҳои русӣ",
+    "language": "ru",
+    "file": "105-Usloviya-namaza-ru.pdf",
+    "pages": 30
+  },
+  {
+    "id": "106",
+    "name": "106 — Хукм намаза позади имама-приверженца нововведений и имама с неизвестным положением",
+    "category": "Китобҳои русӣ",
+    "language": "ru",
+    "file": "106-Hukm-namaza-pozadi-imama-ru.pdf",
+    "pages": 61
+  },
+  {
+    "id": "107",
+    "name": "107 — Раскрытие сомнений оправдывающих и поклоняющихся тагуту в многобожии суда и законодательства",
+    "category": "Китобҳои русӣ",
+    "language": "ru",
+    "file": "107-Raskrytie-somneniy-v-mnogobozhii-ru.pdf",
+    "pages": 61
   }
 ]
