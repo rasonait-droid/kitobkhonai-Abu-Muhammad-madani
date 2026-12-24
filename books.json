@@ -487,5 +487,158 @@
     "file": "065-Ghoyatul-murid.pdf",
     "pages": 223,
     "keywords": "Ғояти Мурид"
+  },
+  {
+    "id": "066",
+    "name": "066 — Мадхалиҳо ва Ҷомиҳо аз аҳли суннат вал ҷамоъат нестанд",
+    "category": "Раддия",
+    "file": "066-Madkhaliho-va-Jomiho.pdf",
+    "pages": 52,
+    "also": [
+      "Ақида"
+    ]
+  },
+  {
+    "id": "067",
+    "name": "067 — Баёни шартҳои такфири муайян",
+    "category": "Ақида",
+    "file": "067-Bayoni-sharthoi-takfiri-muayyan.pdf",
+    "pages": 18
+  },
+  {
+    "id": "068",
+    "name": "068 — Ҳайз ва масоили он",
+    "category": "Фиқҳ",
+    "file": "068-Hayz-va-masoili-on.pdf",
+    "pages": 13
+  },
+  {
+    "id": "069",
+    "name": "069 — Фатҳул-маҷид — Шарҳи китоби тавҳид — ҷилди 1",
+    "category": "Тавҳид",
+    "file": "069-Fathul-majid-1.pdf",
+    "pages": 308,
+    "collection": "fathul",
+    "keywords": "кули китоб кулли китоб ҳамаи ҷилдҳо нусхаи пурра"
+  },
+  {
+    "id": "070",
+    "name": "070 — Фатҳул-маҷид — Шарҳи китоби тавҳид — ҷилди 2",
+    "category": "Тавҳид",
+    "file": "070-Fathul-majid-2.pdf",
+    "pages": 303,
+    "collection": "fathul"
+  },
+  {
+    "id": "071",
+    "name": "071 — Фатҳул-маҷид — Шарҳи китоби тавҳид — ҷилди 3",
+    "category": "Тавҳид",
+    "file": "071-Fathul-majid-3.pdf",
+    "pages": 292,
+    "collection": "fathul"
+  },
+  {
+    "id": "072",
+    "name": "072 — Фатҳул-маҷид — Шарҳи китоби тавҳид — ҷилди 4",
+    "category": "Тавҳид",
+    "file": "072-Fathul-majid-4.pdf",
+    "pages": 278,
+    "collection": "fathul"
+  },
+  {
+    "id": "073",
+    "name": "073 — Фатҳул-маҷид — Шарҳи китоби тавҳид — ҷилди 5",
+    "category": "Тавҳид",
+    "file": "073-Fathul-majid-5.pdf",
+    "pages": 209,
+    "collection": "fathul"
+  },
+  {
+    "id": "074",
+    "name": "074 — Таҳқиқи калимаи тавҳид",
+    "category": "Тавҳид",
+    "file": "074-Tahqiqi-kalimai-tavhid.pdf",
+    "pages": 2
+  },
+  {
+    "id": "075",
+    "name": "075 — Эҳёи суннатҳои таркшуда",
+    "category": "Ҳадисҳо",
+    "file": "075-Ehyoi-sunnathoi-tarkshuda.pdf",
+    "pages": 88
+  },
+  {
+    "id": "076",
+    "name": "076 — Сирати Расули Акрам — Тарҷумаи китоби «Раҳиқ-ул-махтум»",
+    "category": "Сира ва таърих",
+    "file": "076-Sirati-Rasuli-Akram.pdf",
+    "pages": 753
+  },
+  {
+    "id": "077",
+    "name": "077 — Шарҳи шиканандаҳои Ислом",
+    "category": "Ақида",
+    "file": "077-Sharhi-shikanandahoi-Islom.pdf",
+    "pages": 143
+  },
+  {
+    "id": "078",
+    "name": "078 — Матни шиканандаҳои Ислом",
+    "category": "Ақида",
+    "file": "078-Matni-shikanandahoi-Islom.pdf",
+    "pages": 12
+  },
+  {
+    "id": "079",
+    "name": "079 — Намози шаб нури муъмин — Намозҳои таҳаҷҷуд ва таровеҳ",
+    "category": "Фиқҳ",
+    "file": "079-Namozhoi-shab.pdf",
+    "pages": 16,
+    "keywords": "намозҳои шаб"
+  },
+  {
+    "id": "080",
+    "name": "080 — Наҷот дар тавҳид аст",
+    "category": "Тавҳид",
+    "file": "080-Najot-dar-tavhid-ast.pdf",
+    "pages": 3
+  },
+  {
+    "id": "081",
+    "name": "081 — Шинохти рофиза ва ҳукми онҳо",
+    "category": "Раддия",
+    "file": "081-Shinokhti-rofiza.pdf",
+    "pages": 50,
+    "also": [
+      "Ақида"
+    ]
+  },
+  {
+    "id": "082",
+    "name": "082 — Китоби тавҳид",
+    "category": "Тавҳид",
+    "file": "082-Kitobi-Tavhid.pdf",
+    "pages": 304
+  },
+  {
+    "id": "083",
+    "name": "083 — Ҳиҷоби зани муслима",
+    "category": "Фиқҳ",
+    "file": "083-Hijobi-zani-muslima.pdf",
+    "pages": 13
+  },
+  {
+    "id": "084",
+    "name": "084 — Баёни баъзе аз аҳкоми занони муслима",
+    "category": "Фиқҳ",
+    "file": "084-Ahkomi-zanoni-muslima.pdf",
+    "pages": 57
+  },
+  {
+    "id": "085",
+    "name": "085 — Ҳукми мусиқӣ аз «Қуръону Суннат» ва иҷмоъи уммат",
+    "category": "Фиқҳ",
+    "file": "085-Hukmi-musiqi.pdf",
+    "pages": 17
   }
 ]

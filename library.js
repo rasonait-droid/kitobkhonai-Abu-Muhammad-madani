@@ -21,6 +21,9 @@ document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.i
 const labels={all:'Ҳамаи китобҳо',new:'Китобҳои нав'}
 const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield','Ҳикмат':'star'}
 const languages={'Китобҳои русӣ':'ru','Китобҳои форсӣ':'fa','Китобҳои ӯзбекӣ':'uz','Китобҳои арабӣ':'ar'}
+const collections={
+ fathul:{id:'fathul-full',cover:'069',name:'Фатҳул-маҷид — Ҳамаи 5 ҷилд',pages:1406,file:'Fathul-majid-full.pdf'}
+}
 const key='madani.library.v1'
 let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
@@ -37,7 +40,7 @@ function fileURL(b){return new URL(encodeURIComponent(b.file),location.href).hre
 function btn(text,cls,cb){const el=document.createElement('button');el.className=cls;el.textContent=text;el.onclick=cb;return el}
 function img(b){
  const el=new Image()
- el.alt='';el.loading='lazy';el.src='covers/'+b.id+'.webp'
+ el.alt='';el.loading='lazy';el.src='covers/'+(b.cover||b.id)+'.webp'
  el.onerror=()=>{el.onerror=null;el.src='book.svg'}
  return el
 }
@@ -86,10 +89,26 @@ function card(b){
  const link=find('a')
  link.href=fileURL(b);link.download=b.file;link.innerHTML=icon('download')
  link.title='Боргирии PDF';link.setAttribute('aria-label','Боргирии PDF — '+title(b))
+ const whole=collections[b.collection]
+ if(whole){
+  const row=document.createElement('div')
+  row.className='complete'
+  const view=btn('','',()=>openBook(whole))
+  view.title=title(whole)+' · '+whole.pages+' саҳифа'
+  view.innerHTML=icon('books')+'Ҳамаи 5 ҷилд'
+  const download=document.createElement('a')
+  download.href=fileURL(whole)
+  download.download=whole.file
+  download.setAttribute('aria-label','Боргирии ҳамаи 5 ҷилд дар як PDF')
+  download.title='Боргирии ҳамаи 5 ҷилд дар як PDF'
+  download.innerHTML='PDF '+icon('download')
+  row.append(view,download)
+  item.append(row)
+ }
  return item
 }
 function resume(){
- const box=$('resume'),b=books.find(x=>x.id===state.last)
+ const box=$('resume'),b=books.find(x=>x.id===state.last)||Object.values(collections).find(x=>x.id===state.last)
  box.hidden=!b||selected!=='new'||!!$('query').value.trim()
  if(box.hidden)return
  const div=document.createElement('div')
@@ -176,7 +195,7 @@ async function openBook(b){
   const lib=await import('./vendor/pdf.min.mjs')
   if(id!==session)return
   lib.GlobalWorkerOptions.workerSrc=new URL('vendor/pdf.worker.min.mjs',import.meta.url).href
-  task=lib.getDocument({url:fileURL(b),isEvalSupported:false,enableXfa:false,useSystemFonts:true})
+  task=lib.getDocument({url:fileURL(b),wasmUrl:new URL('vendor/wasm/',import.meta.url).href,isEvalSupported:false,enableXfa:false,useSystemFonts:true})
   const pdf=await task.promise
   if(id!==session)return
   doc=pdf
