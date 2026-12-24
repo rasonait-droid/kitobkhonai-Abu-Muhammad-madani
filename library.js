@@ -129,7 +129,30 @@ function render(){
  $('clear').hidden=!q
  $('heading').textContent=q?'Натиҷаҳои ҷустуҷӯ ('+items.length+')':labels[selected]||selected
  $('order').hidden=items.length<2
- $('list').replaceChildren(...items.map(card))
+ const nodes=[],pairs=new Map()
+ for(const b of items){
+  if(!b.editionGroup){nodes.push(card(b));continue}
+  let pair=pairs.get(b.editionGroup)
+  if(!pair){
+   pair=document.createElement('div')
+   pair.className='editions'
+   pairs.set(b.editionGroup,pair)
+   nodes.push(pair)
+  }
+  pair.append(card(b))
+ }
+ for(const pair of pairs.values()){
+  if(pair.childElementCount>1)pair.classList.add('stacked')
+  else if(!q&&selected==='new'){
+   const both=btn('Ҳар ду нашр','both',()=>{
+    $('query').value=title(books.find(b=>b.id===pair.firstElementChild.dataset.id)).split(' — ')[0]
+    render()
+    $('results').scrollIntoView()
+   })
+   pair.firstElementChild.append(both)
+  }
+ }
+ $('list').replaceChildren(...nodes)
  $('more').hidden=!q&&selected==='all'||!items.length
  $('empty').hidden=!!items.length
  if(!items.length){

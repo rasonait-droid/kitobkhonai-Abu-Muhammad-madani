@@ -192,3 +192,9 @@ body:has(dialog[open]){overflow:hidden}
 .complete button,.complete a{min-height:42px;padding:5px 7px;border-radius:8px}
 .complete button:hover,.complete a:hover{background:#ffffff10}
 .complete svg{width:18px}
+
+.editions{display:grid;grid-template-columns:minmax(0,1fr);gap:inherit}
+.editions.stacked{grid-row:span 2;grid-template-rows:1fr 1fr}
+.editions:only-child{grid-column:1/-1;width:min(100%,580px);justify-self:center}
+.both{grid-column:1/-1;min-height:40px;border-top:1px solid var(--line);color:var(--gold);font-weight:600;font-size:14px}
+@media(max-width:760px){.editions.stacked{grid-template-rows:auto auto}}
