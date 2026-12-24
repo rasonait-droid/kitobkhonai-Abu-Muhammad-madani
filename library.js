@@ -28,6 +28,18 @@ const key='madani.library.v1'
 let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{$('storage').hidden=false}}
+// Retain saved reading positions when the two editions change catalog numbers.
+if(!state.omuzishRenumbered){
+ for(const [previous,next] of [['006','106'],['101','107']]){
+  if(state.pages[previous]!=null){
+   state.pages[next]=state.pages[previous]
+   delete state.pages[previous]
+  }
+  if(state.last===previous)state.last=next
+ }
+ state.omuzishRenumbered=true
+ save()
+}
 let books=[],selected='new',recent=[]
 function group(k){
  if(k==='all')return books
@@ -87,7 +99,7 @@ function card(b){
  read.innerHTML=icon('book')+(state.pages[b.id]>1?'Идома · '+state.pages[b.id]:'Хондан')
  read.onclick=()=>openBook(b)
  const link=find('a')
- link.href=fileURL(b);link.download=b.file;link.innerHTML=icon('download')
+ link.href=fileURL(b);link.download=b.file.replace(/^\d{3}-/,b.id+'-');link.innerHTML=icon('download')
  link.title='Боргирии PDF';link.setAttribute('aria-label','Боргирии PDF — '+title(b))
  const whole=collections[b.collection]
  if(whole){
