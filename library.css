@@ -45,6 +45,8 @@ nav button[aria-pressed=true] b{color:var(--ink);background:#9066182a}
 .sections button{font-size:14px;min-height:48px;padding:7px 6px;gap:7px}
 .sections svg{width:19px}
 .sections b{font-size:12px}
+#languages{grid-template-columns:repeat(4,minmax(0,1fr))}
+h3:lang(ar){font-size:19px;line-height:1.6}
 #languages button{position:relative;isolation:isolate;overflow:hidden}
 #languages button:before,#languages button:after{
  content:"";position:absolute;z-index:-1;top:50%;width:28px;height:56px;
@@ -122,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}
  .eyebrow,.byline{font-size:16px}
  .searchbox{margin-top:14px;height:46px}
  nav{gap:8px}
- #topics button{flex-basis:30%}
+ #topics button{flex-basis:22%}
  nav button{gap:6px;padding:7px}
  .book{padding:12px;gap:12px}
  #list{gap:12px}
@@ -140,7 +142,10 @@ body:has(dialog[open]){overflow:hidden}
  #mainnav{grid-template-columns:1fr 1fr;margin-top:12px}
  #aboutBtn{grid-column:1/-1;min-height:44px}
  .sections{margin-top:9px}
- #languages button:before,#languages button:after{top:31%;width:16px;height:32px}
+ #languages{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #languages button:before,#languages button:after{width:12px;height:24px}
+ #languages button{display:flex;gap:4px;flex-wrap:wrap}
+ #languages button b{padding-inline:0;min-width:13px}
  .sections button{display:grid;grid-template-columns:1fr 1fr;justify-items:center;column-gap:3px;row-gap:4px;padding:7px 2px;font-size:13px}
  .sections button span{grid-area:2/1/3/3}
  .sections button i{justify-self:end}
@@ -180,3 +185,5 @@ body:has(dialog[open]){overflow:hidden}
  .heading .ornament{display:none}
  .heading{justify-content:space-between}
 }
+
+@media(max-width:379px){#languages button i{display:none}}

@@ -19,8 +19,8 @@ function icon(name){
 }
 document.querySelectorAll('[data-icon]').forEach(x=>x.innerHTML=icon(x.dataset.icon))
 const labels={all:'Ҳамаи китобҳо',new:'Китобҳои нав'}
-const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield'}
-const languages={'Китобҳои русӣ':'ru','Китобҳои форсӣ':'fa','Китобҳои ӯзбекӣ':'uz'}
+const topics={'Тавҳид':'kaaba','Ақида':'dome','Фиқҳ':'book','Ҳадисҳо':'books','Сира ва таърих':'history','Раддия':'shield','Ҳикмат':'star'}
+const languages={'Китобҳои русӣ':'ru','Китобҳои форсӣ':'fa','Китобҳои ӯзбекӣ':'uz','Китобҳои арабӣ':'ar'}
 const key='madani.library.v1'
 let state={pages:{},last:null}
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)))}catch{$('storage').hidden=false}
@@ -31,7 +31,7 @@ function group(k){
  if(k==='new')return recent
  return books.filter(b=>b.category===k||b.also?.includes(k)||(languages[k]&&b.language===languages[k]))
 }
-function fold(s){return s.toLowerCase().normalize('NFC').replace(/[қғҳҷӯӣё]/g,x=>({'қ':'к','ғ':'г','ҳ':'х','ҷ':'ч','ӯ':'у','ӣ':'и','ё':'е'}[x])).replace(/[^\p{L}\d]+/gu,' ').trim()}
+function fold(s){return s.toLowerCase().normalize('NFC').replace(/[\u0640\u064b-\u065f\u0670]/gu,'').replace(/[أإآٱ]/gu,'ا').replace(/[қғҳҷӯӣё]/g,x=>({'қ':'к','ғ':'г','ҳ':'х','ҷ':'ч','ӯ':'у','ӣ':'и','ё':'е'}[x])).replace(/[^\p{L}\d]+/gu,' ').trim()}
 function title(b){return b.name.replace(/^\d+\s*—\s*/,'')}
 function fileURL(b){return new URL(encodeURIComponent(b.file),location.href).href}
 function btn(text,cls,cb){const el=document.createElement('button');el.className=cls;el.textContent=text;el.onclick=cb;return el}
@@ -77,6 +77,8 @@ function card(b){
  cover.onclick=()=>openBook(b)
  find('.meta span').textContent='№'+b.id
  find('small').textContent=b.pages+' саҳифа'
+ find('h3').dir='auto'
+ if(b.language)find('h3').lang=b.language
  find('h3').textContent=title(b)
  const read=find('.actions button')
  read.innerHTML=icon('book')+(state.pages[b.id]>1?'Идома · '+state.pages[b.id]:'Хондан')
@@ -99,7 +101,7 @@ function resume(){
 function render(){
  const q=$('query').value.trim(),tokens=fold(q).split(' ')
  let items=q?books.filter(b=>{
-  const words=fold(title(b)+' '+b.category+' '+(b.also||[]).join(' '))
+  const words=fold(title(b)+' '+(b.keywords||'')+' '+b.category+' '+(b.also||[]).join(' '))
   return tokens.every(t=>/^\d+$/.test(t)?Number(t)===Number(b.id)||words.split(' ').includes(t):words.includes(t))
  }):group(selected).slice()
  if($('order').value==='az')items.sort((a,b)=>title(a).localeCompare(title(b),'tg'))
